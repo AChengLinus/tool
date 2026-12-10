@@ -1121,7 +1121,16 @@ img { max-width: 100%; }
   opacity: 1;
   transform: none;
 }
-.story-visual .mock { transform: none; }
+.story-visual .product-visual .mock {
+  opacity: 0;
+  transform: translateY(24px) scale(.97);
+  transition: opacity .55s ease, transform .65s cubic-bezier(.22, 1, .36, 1);
+}
+.story-visual.is-active .product-visual .mock {
+  opacity: 1;
+  transform: none;
+  transition-delay: .5s;
+}
 .product-visual:hover .mock {
   box-shadow: 0 50px 110px -36px rgba(18, 24, 42, .5), 0 10px 26px -14px rgba(18, 24, 42, .2);
 }
@@ -1283,7 +1292,7 @@ img { max-width: 100%; }
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: clamp(20px, 3.4vw, 42px);
+  padding: clamp(14px, 2.2vw, 26px);
   border-radius: var(--radius-lg);
   border: 1px solid rgba(17, 17, 16, .07);
   overflow: hidden;
@@ -1315,12 +1324,36 @@ img { max-width: 100%; }
   pointer-events: none;
 }
 
-.visual--report { background: linear-gradient(145deg, #e9f0ff 0%, #dfe8fb 46%, #d3dcef 100%); }
-.visual--el     { background: linear-gradient(145deg, #e2ecff 0%, #cbd9f6 48%, #b9c8e8 100%); }
-.visual--pr     { background: linear-gradient(145deg, #e6f4ea 0%, #d7ecdd 46%, #c6e2cf 100%); }
-.visual--pt     { background: linear-gradient(145deg, #f1ebff 0%, #e6dcfa 46%, #d8cdf1 100%); }
-.visual--dat    { background: linear-gradient(145deg, #fdf1e5 0%, #f8e3cf 46%, #efd2b7 100%); }
-.visual--pq     { background: linear-gradient(145deg, #e8f3f6 0%, #d6e9ef 46%, #c4dee7 100%); }
+.visual--report {
+  background:
+    linear-gradient(145deg, rgba(233, 240, 255, .6) 0%, rgba(223, 232, 251, .32) 46%, rgba(211, 220, 239, .38) 100%),
+    url('assets/story/story-report.webp') 70% center / cover no-repeat;
+}
+.visual--el {
+  background:
+    linear-gradient(145deg, rgba(226, 236, 255, .58) 0%, rgba(203, 217, 246, .30) 48%, rgba(185, 200, 232, .36) 100%),
+    url('assets/story/story-el.jpg') center / cover no-repeat;
+}
+.visual--pr {
+  background:
+    linear-gradient(145deg, rgba(230, 244, 234, .56) 0%, rgba(215, 236, 221, .30) 46%, rgba(198, 226, 207, .36) 100%),
+    url('assets/story/story-pr.jpg') center / cover no-repeat;
+}
+.visual--pt {
+  background:
+    linear-gradient(145deg, rgba(241, 235, 255, .58) 0%, rgba(230, 220, 250, .30) 46%, rgba(216, 205, 241, .36) 100%),
+    url('assets/story/story-pt.jpg') center / cover no-repeat;
+}
+.visual--dat {
+  background:
+    linear-gradient(145deg, rgba(253, 241, 229, .58) 0%, rgba(248, 227, 207, .30) 46%, rgba(239, 210, 183, .36) 100%),
+    url('assets/story/story-dat.jpg') center / cover no-repeat;
+}
+.visual--pq {
+  background:
+    linear-gradient(145deg, rgba(232, 243, 246, .58) 0%, rgba(214, 233, 239, .30) 46%, rgba(196, 222, 231, .36) 100%),
+    url('assets/story/story-pq.jpg') center / cover no-repeat;
+}
 
 /* ---- 章节内的细节动效 ---- */
 .product .rm-result,
@@ -1417,6 +1450,7 @@ img { max-width: 100%; }
   overflow: hidden;
   transition: box-shadow .35s ease;
 }
+
 
 .mock-bar {
   display: flex;
@@ -2341,6 +2375,7 @@ img { max-width: 100%; }
 }
 </style>
 <link rel="stylesheet" href="rag/assistant.css">
+<link rel="stylesheet" href="story-mocks.css?v=20261210a">
 </head>
 <body>
 
@@ -2762,150 +2797,181 @@ img { max-width: 100%; }
     </div>
     <div class="story-visual" data-visual="tool-el">
 <div class="product-visual visual--el" data-mark="EL">
-        <div class="mock mock--dark" role="img" aria-label="EL 裁剪界面示意图">
+        <div class="mock" aria-label="EL 裁剪工具界面">
           <div class="mock-bar">
             <span class="dots"><i></i><i></i><i></i></span>
-            <span class="mock-title">EL 裁剪 · 批量处理</span>
+            <span class="mock-title">EL 裁剪 · 1_S0001233.JPG</span>
             <span class="mock-url">el.acheng9616.com</span>
           </div>
-          <div class="mock-body">
-            <div class="el-toolbar"><span>已导入 12 张</span><span class="el-progress"><i style="width:68%"></i></span><span>68%</span></div>
-            <div class="el-canvas">
-              <div class="el-grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-              <div class="el-crop"><span class="el-tag">已识别 · 组件 #03</span></div>
-              <div class="el-scan"></div>
+          <div class="mock-body el2">
+            <div class="el2-head">
+              <span class="el2-kicker">编辑面板</span>
+              <button type="button" class="el2-tab on">左</button><button type="button" class="el2-tab">中</button><button type="button" class="el2-tab">右</button>
+              <span class="el2-count">3 张</span>
+              <span class="el2-dl">下载全部</span>
             </div>
-            <div class="el-footer"><span>输出：1128 × 752 · PNG</span><span class="el-btn">开始裁剪</span></div>
+            <div class="el2-grid">
+              <div class="el2-original">
+                <div class="el2-photo">
+                  <div class="el2-crop">
+                    <span class="el2-handle a"></span><span class="el2-handle b"></span>
+                    <span class="el2-handle c"></span><span class="el2-handle d"></span>
+                    <em>左 · 2500×4500</em>
+                  </div>
+                  <span class="el2-scan"></span>
+                </div>
+                <div class="el2-note">原图 · 拖动圆点调整角点</div>
+              </div>
+              <div class="el2-results">
+                <div class="el2-result on"><div class="el2-thumb t1"></div><b>左 · 2500×4500</b><span>亮度 100%</span><div class="el2-tags"><em>无异常</em><em>断栅</em></div></div>
+                <div class="el2-result"><div class="el2-thumb t2"></div><b>中 · 2500×4500</b><span>亮度 100%</span><div class="el2-tags"><em>无异常</em><em>断栅</em></div></div>
+                <div class="el2-result"><div class="el2-thumb t3"></div><b>右 · 2500×4500</b><span>亮度 100%</span><div class="el2-tags"><em>无异常</em><em>断栅</em></div></div>
+              </div>
+            </div>
           </div>
-        </div>
-      </div>
+        </div>     </div>
 
     </div>
     <div class="story-visual" data-visual="tool-pr">
 <div class="product-visual visual--pr" data-mark="PR">
-        <div class="mock" role="img" aria-label="PR 数据处理界面示意图">
+        <div class="mock" aria-label="PR 数据处理界面">
           <div class="mock-bar">
             <span class="dots"><i></i><i></i><i></i></span>
-            <span class="mock-title">PR 数据处理</span>
+            <span class="mock-title">PR 数据处理 · 数据表格</span>
             <span class="mock-url">pr.acheng9616.com</span>
           </div>
-          <div class="mock-body">
-            <div class="pr-kpis">
-              <div class="pr-kpi"><span>系统效率 PR</span><b>82.4<em>↑1.8</em></b></div>
-              <div class="pr-kpi"><span>等效利用小时</span><b>3.82<em>h</em></b></div>
-              <div class="pr-kpi"><span>数据完整率</span><b>99.2<em>%</em></b></div>
+          <div class="mock-body pr2">
+            <div class="pr2-head">
+              <div><b>数据表格</b><span>数据时间范围筛选结果按时间升序排列</span></div>
+              <div class="pr2-actions"><em>PR光伏电站系统效率_2026-04-26.xlsx</em><span>PR 计算</span><b>导出</b></div>
             </div>
-            <div class="pr-chart">
-              <div class="pr-legend"><span><i style="background:#1677ff"></i>PR 实测</span><span><i style="background:#c9c8c0"></i>辐照度</span></div>
-              <svg viewBox="0 0 500 168" aria-hidden="true">
-                <defs>
-                  <linearGradient id="prFill" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0" stop-color="#1677ff" stop-opacity=".18"/>
-                    <stop offset="1" stop-color="#1677ff" stop-opacity="0"/>
-                  </linearGradient>
-                </defs>
-                <g stroke="#ecebe6" stroke-width="1">
-                  <line x1="0" y1="24" x2="500" y2="24"/><line x1="0" y1="64" x2="500" y2="64"/>
-                  <line x1="0" y1="104" x2="500" y2="104"/><line x1="0" y1="144" x2="500" y2="144"/>
+            <div class="pr2-stats">
+              <div><span>总数据量</span><b>1,440 <em>条</em></b></div>
+              <div><span>总数据日期范围</span><b>2026-04-26</b></div>
+            </div>
+            <div class="pr2-filter"><span>2026-04-26 00:00:00</span><span>至 2026-04-26 23:59:59</span><em>当前筛选结果 1,440 条</em></div>
+            <div class="pr2-chart">
+              <div class="pr2-chart-head"><b>时间段曲线</b><span>1,440 条 · 00:00:03 至 23:59:03</span></div>
+              <div class="pr2-legend"><span><i class="red"></i>环境温度</span><span><i class="blue"></i>组件温度</span><span><i class="orange"></i>总辐照1</span><span><i class="purple"></i>总辐照累计</span></div>
+              <svg viewBox="0 0 500 150" aria-hidden="true">
+                <g stroke="#eceae3" stroke-width="1">
+                  <line x1="0" y1="25" x2="500" y2="25"/><line x1="0" y1="55" x2="500" y2="55"/>
+                  <line x1="0" y1="85" x2="500" y2="85"/><line x1="0" y1="115" x2="500" y2="115"/>
                 </g>
-                <path class="area-fade" d="M0 118 C36 104 58 92 92 98 C126 104 148 78 184 82 C220 86 242 66 278 72 C314 78 336 54 372 60 C408 66 432 46 468 50 L500 44 L500 168 L0 168 Z" fill="url(#prFill)"/>
-                <path class="draw" pathLength="1" d="M0 118 C36 104 58 92 92 98 C126 104 148 78 184 82 C220 86 242 66 278 72 C314 78 336 54 372 60 C408 66 432 46 468 50 L500 44" fill="none" stroke="#1677ff" stroke-width="2.4" stroke-linecap="round"/>
-                <path d="M0 138 C44 128 68 120 104 124 C140 128 164 108 200 112 C236 116 260 96 296 102 C332 108 356 88 392 92 C428 96 452 80 500 76" fill="none" stroke="#c9c8c0" stroke-width="2" stroke-dasharray="4 4" stroke-linecap="round"/>
+                <path class="draw" pathLength="1" d="M0.0 88.3 L5.2 88.6 L10.4 89.7 L15.6 89.4 L20.8 90.5 L26.0 89.9 L31.2 90.2 L36.5 91.3 L41.7 91.9 L46.9 91.6 L52.1 92.7 L57.3 91.9 L62.5 92.7 L67.7 92.4 L72.9 93.0 L78.1 93.5 L83.3 93.8 L88.5 94.3 L93.8 94.1 L99.0 94.6 L104.2 95.2 L109.4 94.6 L114.6 96.0 L119.8 95.4 L125.0 95.7 L130.2 95.2 L135.4 94.6 L140.6 93.5 L145.8 92.1 L151.0 90.2 L156.2 88.3 L161.5 86.9 L166.7 84.4 L171.9 81.7 L177.1 78.6 L182.3 78.3 L187.5 77.0 L192.7 75.9 L197.9 74.2 L203.1 69.2 L208.3 68.7 L213.5 66.2 L218.8 66.5 L224.0 63.2 L229.2 62.9 L234.4 60.4 L239.6 60.4 L244.8 58.2 L250.0 56.8 L255.2 55.4 L260.4 54.3 L265.6 54.6 L270.8 53.5 L276.0 51.3 L281.2 52.4 L286.5 52.7 L291.7 52.1 L296.9 49.1 L302.1 50.5 L307.3 48.0 L312.5 48.3 L317.7 48.6 L322.9 49.4 L328.1 50.5 L333.3 51.0 L338.5 51.6 L343.8 51.9 L349.0 53.0 L354.2 53.2 L359.4 54.1 L364.6 56.0 L369.8 57.9 L375.0 59.0 L380.2 61.5 L385.4 62.9 L390.6 65.1 L395.8 67.0 L401.0 68.4 L406.2 70.6 L411.5 71.4 L416.7 72.6 L421.9 73.7 L427.1 75.0 L432.3 76.7 L437.5 76.7 L442.7 78.6 L447.9 79.2 L453.1 78.1 L458.3 79.7 L463.5 80.8 L468.8 81.7 L474.0 81.7 L479.2 81.4 L484.4 82.2 L489.6 83.0 L494.8 83.0 L500.0 83.0" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round"/>
+                <path class="draw" pathLength="1" d="M0.0 89.6 L5.2 90.9 L10.4 91.3 L15.6 91.6 L20.8 93.0 L26.0 92.3 L31.2 92.3 L36.5 94.0 L41.7 94.6 L46.9 94.3 L52.1 95.3 L57.3 95.0 L62.5 96.0 L67.7 96.0 L72.9 95.6 L78.1 96.3 L83.3 96.6 L88.5 97.7 L93.8 97.7 L99.0 98.3 L104.2 98.7 L109.4 98.7 L114.6 99.3 L119.8 99.7 L125.0 100.0 L130.2 99.7 L135.4 99.0 L140.6 98.0 L145.8 97.3 L151.0 95.6 L156.2 93.3 L161.5 92.0 L166.7 89.3 L171.9 86.6 L177.1 83.2 L182.3 81.6 L187.5 79.5 L192.7 77.9 L197.9 75.9 L203.1 71.8 L208.3 69.8 L213.5 67.8 L218.8 66.5 L224.0 63.4 L229.2 62.1 L234.4 59.1 L239.6 58.1 L244.8 56.1 L250.0 55.1 L255.2 52.7 L260.4 51.4 L265.6 51.4 L270.8 50.0 L276.0 48.7 L281.2 48.0 L286.5 49.0 L291.7 48.4 L296.9 45.0 L302.1 47.0 L307.3 44.0 L312.5 44.0 L317.7 44.0 L322.9 45.0 L328.1 46.3 L333.3 46.7 L338.5 47.7 L343.8 48.0 L349.0 49.0 L354.2 49.0 L359.4 50.0 L364.6 50.7 L369.8 53.1 L375.0 54.7 L380.2 57.1 L385.4 59.1 L390.6 61.8 L395.8 63.4 L401.0 66.1 L406.2 68.1 L411.5 69.8 L416.7 70.8 L421.9 72.5 L427.1 74.2 L432.3 76.5 L437.5 76.2 L442.7 78.5 L447.9 79.2 L453.1 78.9 L458.3 79.9 L463.5 81.6 L468.8 82.9 L474.0 82.6 L479.2 82.6 L484.4 83.6 L489.6 84.2 L494.8 84.6 L500.0 84.6" fill="none" stroke="#2563eb" stroke-width="1.5" stroke-linejoin="round"/>
+                <path class="draw" pathLength="1" d="M0.0 128.0 L5.2 128.0 L10.4 128.0 L15.6 128.0 L20.8 128.0 L26.0 128.0 L31.2 128.0 L36.5 128.0 L41.7 128.0 L46.9 128.0 L52.1 128.0 L57.3 128.0 L62.5 128.0 L67.7 128.0 L72.9 128.0 L78.1 128.0 L83.3 128.0 L88.5 128.0 L93.8 128.0 L99.0 128.0 L104.2 128.0 L109.4 128.0 L114.6 128.0 L119.8 128.0 L125.0 128.0 L130.2 127.8 L135.4 126.6 L140.6 123.7 L145.8 120.4 L151.0 117.5 L156.2 113.3 L161.5 109.7 L166.7 107.6 L171.9 99.5 L177.1 90.5 L182.3 82.7 L187.5 82.1 L192.7 69.3 L197.9 65.7 L203.1 63.3 L208.3 57.0 L213.5 51.1 L218.8 45.1 L224.0 40.6 L229.2 36.6 L234.4 33.1 L239.6 33.6 L244.8 33.4 L250.0 28.2 L255.2 28.8 L260.4 26.0 L265.6 32.7 L270.8 28.1 L276.0 28.2 L281.2 32.4 L286.5 31.8 L291.7 31.0 L296.9 35.9 L302.1 41.0 L307.3 41.6 L312.5 47.1 L317.7 63.3 L322.9 59.4 L328.1 76.7 L333.3 73.6 L338.5 77.2 L343.8 115.8 L349.0 118.4 L354.2 121.1 L359.4 122.2 L364.6 122.6 L369.8 124.0 L375.0 124.2 L380.2 125.3 L385.4 127.3 L390.6 128.0 L395.8 128.0 L401.0 128.0 L406.2 128.0 L411.5 128.0 L416.7 128.0 L421.9 128.0 L427.1 128.0 L432.3 128.0 L437.5 128.0 L442.7 128.0 L447.9 128.0 L453.1 128.0 L458.3 128.0 L463.5 128.0 L468.8 128.0 L474.0 128.0 L479.2 128.0 L484.4 128.0 L489.6 128.0 L494.8 128.0 L500.0 128.0" fill="none" stroke="#f59e0b" stroke-width="1.8" stroke-linecap="round"/>
+                <path class="draw" pathLength="1" d="M0.0 146.0 L5.2 146.0 L10.4 146.0 L15.6 146.0 L20.8 146.0 L26.0 146.0 L31.2 146.0 L36.5 146.0 L41.7 146.0 L46.9 146.0 L52.1 146.0 L57.3 146.0 L62.5 146.0 L67.7 146.0 L72.9 146.0 L78.1 146.0 L83.3 146.0 L88.5 146.0 L93.8 146.0 L99.0 146.0 L104.2 146.0 L109.4 146.0 L114.6 146.0 L119.8 146.0 L125.0 146.0 L130.2 146.0 L135.4 146.0 L140.6 145.9 L145.8 145.8 L151.0 145.7 L156.2 145.4 L161.5 145.1 L166.7 144.7 L171.9 144.2 L177.1 143.6 L182.3 142.9 L187.5 142.0 L192.7 141.1 L197.9 140.1 L203.1 138.9 L208.3 137.6 L213.5 136.2 L218.8 134.7 L224.0 133.1 L229.2 131.4 L234.4 129.7 L239.6 127.9 L244.8 126.1 L250.0 124.3 L255.2 122.4 L260.4 120.6 L265.6 119.0 L270.8 117.1 L276.0 115.3 L281.2 113.5 L286.5 111.8 L291.7 109.9 L296.9 108.2 L302.1 106.5 L307.3 104.9 L312.5 103.3 L317.7 101.9 L322.9 100.7 L328.1 99.4 L333.3 98.3 L338.5 97.3 L343.8 96.8 L349.0 96.6 L354.2 96.5 L359.4 96.4 L364.6 96.3 L369.8 96.2 L375.0 96.1 L380.2 96.0 L385.4 96.0 L390.6 96.0 L395.8 96.0 L401.0 96.0 L406.2 96.0 L411.5 96.0 L416.7 96.0 L421.9 96.0 L427.1 96.0 L432.3 96.0 L437.5 96.0 L442.7 96.0 L447.9 96.0 L453.1 96.0 L458.3 96.0 L463.5 96.0 L468.8 96.0 L474.0 96.0 L479.2 96.0 L484.4 96.0 L489.6 96.0 L494.8 96.0 L500.0 96.0" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linecap="round"/>
+                <g fill="#9a9a92" font-size="7" font-family="monospace">
+                  <text x="0" y="149">00:00</text><text x="115" y="149">06:00</text><text x="245" y="149">11:59</text><text x="365" y="149">17:59</text><text x="470" y="149">23:59</text>
+                </g>
               </svg>
             </div>
           </div>
-        </div>
-      </div>
+        </div>     </div>
 
     </div>
     <div class="story-visual" data-visual="tool-pt">
 <div class="product-visual visual--pt" data-mark="PT">
-        <div class="mock" role="img" aria-label="图片标记界面示意图">
+        <div class="mock" aria-label="图片标记界面">
           <div class="mock-bar">
             <span class="dots"><i></i><i></i><i></i></span>
             <span class="mock-title">图片标记 · 点位标注</span>
             <span class="mock-url">pt.acheng9616.com</span>
           </div>
-          <div class="mock-body">
-            <div class="pt-canvas">
-              <div class="pt-box" style="left:12%;top:20%;width:27%;height:31%"><span>热斑 A-03</span></div>
-              <div class="pt-box pt-box--b" style="left:53%;top:50%;width:31%;height:34%"><span>隐裂 B-07</span></div>
-            </div>
-            <div class="pt-foot">
-              <span>已标注 128 / 240</span>
-              <span class="pt-legend"><span><i style="background:#ff5d5d"></i>热斑</span><span><i style="background:#4da3ff"></i>隐裂</span></span>
+          <div class="mock-body pt2">
+            <div class="pt2-canvas">
+              <div class="pt2-panel pt2-left">
+                <b>标记表</b>
+                <div class="pt2-row"><i class="r"></i>点数 1 <em>28</em></div>
+                <div class="pt2-row"><i class="o"></i>点数 2 <em>0</em></div>
+                <div class="pt2-add">+ 添加标记</div>
+              </div>
+              <div class="pt2-panel pt2-right">
+                <b>统计</b>
+                <strong>28 <small>总数量</small></strong>
+                <div class="pt2-stat"><i class="blue"></i>标记点 <span>27</span></div>
+                <div class="pt2-stat"><i class="gray"></i>框区 <span>1</span></div>
+                <div class="pt2-export">导出 CSV</div>
+              </div>
+              <div class="pt2-box"><em>28-1</em></div>
+              <div class="pt2-dots">
+                <i style="left:52%;top:57%"></i><i style="left:55%;top:54%"></i><i style="left:58%;top:58%"></i>
+                <i style="left:60%;top:53%"></i><i style="left:62%;top:57%"></i><i style="left:64%;top:61%"></i>
+                <i style="left:57%;top:62%"></i><i style="left:61%;top:63%"></i>
+              </div>
+              <div class="pt2-toolbar"><span>◎</span><span class="on">▣</span><span>✎</span><span>⛶</span><span>T</span></div>
             </div>
           </div>
-        </div>
-      </div>
+        </div>     </div>
 
     </div>
     <div class="story-visual" data-visual="tool-dat">
 <div class="product-visual visual--dat" data-mark="DAT">
-        <div class="mock" role="img" aria-label="仿真偏差分析界面示意图">
+        <div class="mock" aria-label="仿真偏差分析界面">
           <div class="mock-bar">
             <span class="dots"><i></i><i></i><i></i></span>
-            <span class="mock-title">电站仿真偏差分析</span>
+            <span class="mock-title">时域波形对比</span>
             <span class="mock-url">dat.acheng9616.com</span>
           </div>
-          <div class="mock-body">
-            <div class="dat-legend"><span><i style="background:#e08a3c"></i>实际发电</span><span><i style="background:#1677ff"></i>仿真发电</span></div>
-            <div class="dat-chart">
-              <svg viewBox="0 0 500 176" aria-hidden="true">
-                <defs>
-                  <linearGradient id="datFill" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0" stop-color="#e08a3c" stop-opacity=".22"/>
-                    <stop offset="1" stop-color="#e08a3c" stop-opacity="0"/>
-                  </linearGradient>
-                </defs>
-                <g stroke="#ecebe6" stroke-width="1">
-                  <line x1="0" y1="30" x2="500" y2="30"/><line x1="0" y1="74" x2="500" y2="74"/>
-                  <line x1="0" y1="118" x2="500" y2="118"/><line x1="0" y1="162" x2="500" y2="162"/>
+          <div class="mock-body dat2">
+            <div class="dat2-head">
+              <b>时域波形对比 - scr8大功率两相故障 U005pu_pscad</b>
+              <div class="dat2-actions"><span>区间设置</span><span>导出 PNG</span><span>保存数据</span><b>一键导出 XLSX</b></div>
+            </div>
+            <div class="dat2-tabs"><span class="on">电压</span><span>有功功率</span><span>无功功率</span><span>有功电流</span><span>无功电流</span></div>
+            <div class="dat2-legend"><span><i class="pre"></i>前稳态</span><span><i class="trans"></i>暂态</span><span><i class="fault"></i>故障稳态</span><span><i class="post"></i>后稳态</span></div>
+            <div class="dat2-chart">
+              <svg viewBox="0 0 500 160" aria-hidden="true">
+                <rect x="0" y="0" width="500" height="160" fill="#f4fbf5"/>
+                <rect x="158" y="0" width="16" height="160" fill="rgba(245,200,90,.35)"/>
+                <rect x="174" y="0" width="12" height="160" fill="rgba(240,140,140,.35)"/>
+                <g stroke="#dfe9e0" stroke-width="1">
+                  <line x1="0" y1="30" x2="500" y2="30"/><line x1="0" y1="60" x2="500" y2="60"/>
+                  <line x1="0" y1="90" x2="500" y2="90"/><line x1="0" y1="120" x2="500" y2="120"/>
                 </g>
-                <path class="area-fade" d="M0 148 C40 142 66 120 104 116 C142 112 166 88 204 82 C242 76 266 60 304 58 C342 56 366 44 404 42 C442 40 466 34 500 32 L500 176 L0 176 Z" fill="url(#datFill)"/>
-                <path class="draw" pathLength="1" d="M0 148 C40 142 66 120 104 116 C142 112 166 88 204 82 C242 76 266 60 304 58 C342 56 366 44 404 42 C442 40 466 34 500 32" fill="none" stroke="#e08a3c" stroke-width="2.4" stroke-linecap="round"/>
-                <path class="draw" pathLength="1" d="M0 156 C40 150 66 132 104 128 C142 124 166 102 204 96 C242 90 266 76 304 72 C342 68 366 58 404 56 C442 54 466 48 500 46" fill="none" stroke="#1677ff" stroke-width="2.4" stroke-linecap="round"/>
+                <path class="draw" pathLength="1" d="M0 46 L166 46 L176 46 L181 100 L191 100 L196 46 L500 46" fill="none" stroke="#2563eb" stroke-width="2" stroke-linejoin="round"/>
+                <path class="draw" pathLength="1" d="M0 50 L166 50 L176 50 L181 96 L191 96 L196 50 L500 50" fill="none" stroke="#22c55e" stroke-width="1.6" stroke-linejoin="round"/>
+                <g fill="#8c9a8e" font-size="7" font-family="monospace">
+                  <text x="2" y="158">0.5470 s</text><text x="100" y="158">1.0000 s</text><text x="200" y="158">2.0000 s</text><text x="320" y="158">3.0000 s</text><text x="440" y="158">4.0000 s</text>
+                </g>
               </svg>
-              <span class="dat-callout">偏差 −4.7%</span>
+              <div class="dat2-tip"><b>t = 1.4610 s</b><span>HIL 实测 0.999612</span><span>PSCAD 仿真 1.000200</span><em>区间 A（前稳态）</em></div>
             </div>
-            <div class="dat-foot">
-              <div><span>分析区间</span><b>2026 · 11 月</b></div>
-              <div><span>数据完整率</span><b>98.6%</b></div>
-              <div><span>最大偏差</span><b>−8.2%</b></div>
-            </div>
+            <div class="dat2-foot"><span>时间单位 [秒] [时分秒]</span><em>拖动缩放 X 轴 · 底部滑块调节范围 · 右上角导出 PNG</em></div>
           </div>
-        </div>
-      </div>
+        </div>     </div>
 
     </div>
     <div class="story-visual" data-visual="tool-pq">
 <div class="product-visual visual--pq" data-mark="PQR">
-        <div class="mock" role="img" aria-label="电能质量报告生成界面示意图">
+        <div class="mock" aria-label="电能质量报告生成界面">
           <div class="mock-bar">
             <span class="dots"><i></i><i></i><i></i></span>
             <span class="mock-title">电能质量报告生成</span>
             <span class="mock-url">tool.acheng9616.com/pq</span>
           </div>
-          <div class="mock-body">
-            <div class="pq-doc">
-              <div class="pq-doc-head">
-                <div><b>电能质量测试报告</b><span>POWER QUALITY · 2026</span></div>
-                <em>本地生成</em>
-              </div>
-              <div class="pq-bars">
-                <i style="height:36%"></i><i style="height:58%"></i><i style="height:44%"></i>
-                <i style="height:72%"></i><i style="height:52%"></i><i style="height:86%"></i>
-                <i style="height:64%"></i><i style="height:40%"></i>
-              </div>
-              <div class="pq-lines"><span></span><span></span><span></span><span></span></div>
-              <div class="pq-btn">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
-                生成 Word 汇总报告
-              </div>
+          <div class="mock-body pq2">
+            <div class="pq2-head"><b>电能质量测试数据汇总报告生成工具</b><span>上传 Excel 数据，一键生成 Word 报告</span></div>
+            <div class="pq2-tabs"><span class="on">谐波</span><span>间谐波</span><span>电能质量</span></div>
+            <div class="pq2-path"><span>粘贴目录路径，如 C:\Users\...\谐波</span><b>导入路径</b><b>选择文件夹</b><b>清空</b></div>
+            <div class="pq2-table">
+              <div class="pq2-th"><span>功率区间</span><span>上传文件</span><span>状态</span></div>
+              <div class="pq2-row"><span>0% – 10% Pn</span><div class="pq2-drop">拖拽或点击上传</div><em>—</em></div>
+              <div class="pq2-row"><span>10% – 20% Pn</span><div class="pq2-drop">拖拽或点击上传</div><em>—</em></div>
+              <div class="pq2-row"><span>20% – 30% Pn</span><div class="pq2-drop">拖拽或点击上传</div><em>—</em></div>
+              <div class="pq2-row"><span>30% – 40% Pn</span><div class="pq2-drop">拖拽或点击上传</div><em>—</em></div>
+              <div class="pq2-row"><span>40% – 50% Pn</span><div class="pq2-drop">拖拽或点击上传</div><em>—</em></div>
+              <div class="pq2-row"><span>50% – 60% Pn</span><div class="pq2-drop">拖拽或点击上传</div><em>—</em></div>
+              <div class="pq2-row"><span>60% – 70% Pn</span><div class="pq2-drop">拖拽或点击上传</div><em>—</em></div>
+              <div class="pq2-row"><span>70% – 80% Pn</span><div class="pq2-drop">拖拽或点击上传</div><em>—</em></div>
+              <div class="pq2-row"><span>80% – 90% Pn</span><div class="pq2-drop">拖拽或点击上传</div><em>—</em></div>
+              <div class="pq2-row"><span>90% – 100% Pn</span><div class="pq2-drop">拖拽或点击上传</div><em>—</em></div>
+              <div class="pq2-row"><span>综合值</span><div class="pq2-drop">拖拽或点击上传</div><em>—</em></div>
             </div>
+            <div class="pq2-actions"><b>生成报告</b><b class="red">清空全部</b><span>全局状态：0/33 文件就绪</span></div>
           </div>
-        </div>
-      </div>
+        </div>     </div>
 
     </div>
     </div>
@@ -3537,6 +3603,36 @@ img { max-width: 100%; }
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(setFixedWidth);
   }
+})();
+
+
+// ===== EL 演示：点击左/中/右切换识别点 =====
+(function () {
+  var el = document.querySelector('.el2');
+  if (!el) return;
+  var tabs = Array.prototype.slice.call(el.querySelectorAll('.el2-tab'));
+  var results = Array.prototype.slice.call(el.querySelectorAll('.el2-result'));
+  var crop = el.querySelector('.el2-crop');
+  var label = crop && crop.querySelector('em');
+  if (!tabs.length || !crop || !label) return;
+
+  var regions = [
+    { left: '4%', width: '30%', text: '左 · 2500×4500' },
+    { left: '35%', width: '30%', text: '中 · 2500×4500' },
+    { left: '66%', width: '30%', text: '右 · 2500×4500' }
+  ];
+
+  function select(i) {
+    var r = regions[i];
+    tabs.forEach(function (t, k) { t.classList.toggle('on', k === i); });
+    results.forEach(function (c, k) { c.classList.toggle('on', k === i); });
+    crop.style.left = r.left;
+    crop.style.width = r.width;
+    label.textContent = r.text;
+  }
+
+  tabs.forEach(function (t, i) { t.addEventListener('click', function () { select(i); }); });
+  results.forEach(function (c, i) { c.addEventListener('click', function () { select(i); }); });
 })();
 
 // ===== Version Choice Modal =====
