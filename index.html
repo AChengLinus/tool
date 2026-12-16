@@ -80,6 +80,7 @@
   --radius-lg: 32px;
   --radius-md: 20px;
   --pill: 999px;
+  --ease: cubic-bezier(.22, 1, .36, 1);
   --shadow-window: 0 40px 90px -34px rgba(18, 24, 42, .45), 0 8px 24px -12px rgba(18, 24, 42, .18);
   --font: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -944,45 +945,53 @@ img { max-width: 100%; }
 }
 
 /* ============================================================
-   STATS
+   NUMBERS · 居中数据指标
    ============================================================ */
-.stats {
-  position: relative;
-  z-index: 1;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  background: rgba(255, 255, 255, .28);
-}
+.numbers-section { position: relative; z-index: 1; padding: 112px 0 0; }
 
-.stats-inner { display: grid; grid-template-columns: 1.1fr 2.4fr; gap: clamp(36px, 5vw, 80px); padding: 86px 0; align-items: center; }
-
-.stats-copy .kicker { color: var(--ink-soft); }
-.stats-copy h2 {
-  margin: 18px 0 14px;
-  font-size: clamp(26px, 3vw, 38px);
+.numbers-head { max-width: 860px; margin: 0 auto; text-align: center; }
+.numbers-head h2 {
+  font-size: clamp(26px, 3.2vw, 40px);
   font-weight: 800;
-  line-height: 1.22;
+  line-height: 1.3;
   letter-spacing: -.035em;
+  color: var(--ink);
+  text-wrap: balance;
 }
-.stats-copy p { max-width: 38ch; font-size: 14.5px; line-height: 1.85; color: var(--muted); }
+.numbers-head p {
+  max-width: 620px;
+  margin: 14px auto 0;
+  font-size: 14.5px;
+  line-height: 1.9;
+  color: var(--muted);
+  text-wrap: pretty;
+}
 
-.stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  max-width: 1120px;
+  margin: 52px auto 0;
+  text-align: center;
+}
 
-.stat { padding-left: 20px; border-left: 1px solid var(--line-strong); }
+.stat { min-width: 0; }
 
-.stat .num {
+.stat__value {
   display: flex;
   align-items: baseline;
-  font-size: clamp(42px, 4.6vw, 64px);
+  justify-content: center;
+  font-size: clamp(42px, 4.6vw, 62px);
   font-weight: 800;
-  line-height: 1;
-  letter-spacing: -.055em;
-  font-variant-numeric: tabular-nums;
+  line-height: 1.05;
+  letter-spacing: -.045em;
   color: var(--ink);
+  font-variant-numeric: tabular-nums;
 }
-.stat .num .suffix { font-size: .42em; font-weight: 700; letter-spacing: -.02em; margin-left: 2px; }
-.stat .label { margin-top: 14px; font-size: 13.5px; font-weight: 600; color: var(--ink-soft); }
-.stat .desc { margin-top: 4px; font-size: 11.5px; line-height: 1.6; color: var(--muted); }
+.stat__suffix { font-size: .5em; font-weight: 700; letter-spacing: -.02em; margin-left: 2px; }
+.stat__label { display: block; margin-top: 10px; font-size: 15.5px; font-weight: 700; line-height: 1.5; letter-spacing: -.01em; color: var(--ink); }
+.stat__desc { display: block; margin-top: 6px; font-size: 12.5px; line-height: 1.7; color: var(--muted); }
 
 /* ============================================================
    工具产品行
@@ -1883,43 +1892,197 @@ img { max-width: 100%; }
 .about-actions { margin-top: 30px; }
 
 /* ============================================================
-   CTA
+   居中章节头（参考版）
    ============================================================ */
-.cta-section { position: relative; z-index: 1; padding: 0 16px 96px; }
-.cta {
+.br-desk { display: inline; }
+.br-mobile { display: none; }
+
+.sec-head--center { max-width: 780px; margin-left: auto; margin-right: auto; text-align: center; }
+.sec-head--center h2 { margin-top: 0; font-size: clamp(26px, 3.2vw, 40px); line-height: 1.28; letter-spacing: -.035em; }
+.sec-head--center p { margin: 12px auto 0; font-size: 14.5px; line-height: 1.85; text-wrap: balance; }
+
+/* ============================================================
+   BENTO · 把安全和效率，一起装进工具盒
+   ============================================================ */
+.bento-section { position: relative; z-index: 1; padding: 104px 0 0; }
+
+.bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; margin-top: 46px; }
+.bento__card {
   position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 28px;
+  border: 1px solid rgba(17, 17, 16, .07);
+  border-radius: 28px;
+  background: #f2f5f9;
   overflow: hidden;
-  border-radius: 44px;
-  padding: clamp(64px, 8vw, 104px) 28px;
-  text-align: center;
-  background:
-    radial-gradient(720px 420px at 50% -20%, rgba(255, 255, 255, .9), transparent 70%),
-    linear-gradient(150deg, #eef3ff 0%, #f7f1e8 52%, #e9f4ef 100%);
+  transition: box-shadow .4s var(--ease), border-color .4s ease;
+}
+.bento__card:hover { border-color: rgba(17, 17, 16, .14); box-shadow: 0 24px 50px -40px rgba(10, 18, 30, .4); }
+.bento__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  align-self: flex-start;
+  height: 27px;
+  padding: 0 12px;
   border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .75);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .01em;
+  color: var(--ink-soft);
+  white-space: nowrap;
 }
-.cta::after {
-  content: '';
-  position: absolute;
-  left: 50%;
-  bottom: -180px;
-  width: 560px;
-  height: 360px;
-  transform: translateX(-50%);
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(22, 119, 255, .14), transparent 65%);
-  pointer-events: none;
+.bento__tag i { width: 6px; height: 6px; border-radius: 50%; background: var(--blue); box-shadow: 0 0 0 3px rgba(22, 119, 255, .12); }
+.bento__card h3 { margin-top: 16px; font-size: 23px; font-weight: 700; line-height: 1.34; letter-spacing: -.03em; color: var(--ink); text-wrap: balance; }
+.bento__card p { margin-top: 9px; max-width: 390px; font-size: 13.5px; line-height: 1.8; color: var(--muted); text-wrap: pretty; }
+.bento__card--local { grid-column: span 7; grid-row: span 2; min-height: 430px; background: linear-gradient(180deg, #f5f7fa 0%, #eef2f8 100%); }
+.bento__card--instant { grid-column: span 5; min-height: 205px; }
+.bento__card--devices { grid-column: span 5; min-height: 205px; }
+.bento__card--ai { grid-column: span 7; min-height: 268px; background: linear-gradient(135deg, #f4f7fb 0%, #e9f1fb 100%); }
+.bento__card--six { grid-column: span 5; min-height: 268px; }
+.bento__split { display: flex; align-items: stretch; justify-content: space-between; gap: 14px; flex: 1; }
+.bento__split > div:first-child { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+.bento-num { display: flex; flex-direction: column; align-items: flex-end; justify-content: center; flex: none; padding-left: 4px; }
+.bento-num strong { font-size: 58px; font-weight: 800; line-height: .9; letter-spacing: -.05em; color: var(--ink); font-variant-numeric: tabular-nums; }
+.bento-num span { margin-top: 9px; font-size: 11px; line-height: 1.4; letter-spacing: .04em; color: var(--muted); white-space: nowrap; }
+.device-art { display: flex; align-items: center; align-self: center; gap: 0; flex: none; color: var(--ink); padding-right: 4px; }
+.device-art svg { display: block; }
+.device-art .ico-monitor { width: 64px; height: 53px; }
+.device-art .ico-phone { width: 29px; height: 50px; margin-left: -4px; margin-top: 16px; color: var(--blue-deep); }
+
+.local-art { position: relative; flex: 1; min-height: 220px; margin-top: 20px; }
+.local-window { position: absolute; left: 0; top: 2px; width: 72%; border: 1px solid #dde4ed; border-radius: 16px; background: #fff; box-shadow: 0 22px 44px -30px rgba(10, 18, 30, .35); overflow: hidden; }
+.local-window__bar { display: flex; align-items: center; gap: 10px; height: 32px; padding: 0 12px; border-bottom: 1px solid #e8eef6; background: #fbfcfb; }
+.mini-dots { display: inline-flex; gap: 4px; }
+.mini-dots i { width: 6px; height: 6px; border-radius: 50%; background: #d0dbec; }
+.local-url { display: inline-flex; align-items: center; justify-content: center; gap: 4px; flex: 1; max-width: 220px; margin: 0 auto; height: 19px; border-radius: 6px; background: #ecf1f8; color: #7a8697; font-family: var(--mono); font-size: 8.5px; white-space: nowrap; }
+.local-url svg { width: 8px; height: 8px; }
+.local-window__body { display: grid; grid-template-columns: minmax(0, 1fr) 110px; gap: 10px; padding: 11px 12px; align-items: center; }
+.local-files { display: grid; gap: 7px; min-width: 0; }
+.local-file { display: flex; align-items: center; gap: 8px; padding: 7px 8px; border: 1px solid #e7edf5; border-radius: 10px; background: #f9fafc; min-width: 0; }
+.local-file__ico { display: inline-flex; align-items: center; justify-content: center; width: 25px; height: 25px; border-radius: 7px; flex: none; font-family: var(--mono); font-size: 7.5px; font-weight: 700; letter-spacing: .02em; }
+.local-file__ico--img { background: #e8f1ff; color: var(--blue-deep); }
+.local-file__ico--xls { background: #e6eefa; color: #22579e; }
+.local-file__ico--csv { background: #eef2f8; color: #355d8f; }
+.local-file div { min-width: 0; flex: 1; }
+.local-file b { display: block; font-size: 10px; font-weight: 600; line-height: 1.4; color: var(--ink-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.local-file small { display: block; margin-top: 1px; font-size: 8px; line-height: 1.4; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.local-ok { display: inline-flex; align-items: center; justify-content: center; width: 15px; height: 15px; border-radius: 50%; background: #e8f1ff; color: var(--blue-deep); flex: none; }
+.local-ok svg { width: 8px; height: 8px; }
+.local-shield { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 6px 0; }
+.local-shield__ring { display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 50%; background: #fff; border: 1px solid #d1e0f6; color: var(--blue-deep); box-shadow: 0 0 0 8px rgba(22, 119, 255, .05), 0 12px 24px -14px rgba(22, 119, 255, .45); }
+.local-shield__ring svg { width: 25px; height: 25px; }
+.local-shield b { display: block; margin-top: 12px; font-size: 10px; font-weight: 650; line-height: 1.45; color: var(--ink-soft); white-space: nowrap; }
+.local-shield small { display: block; margin-top: 2px; font-size: 8.5px; line-height: 1.45; color: var(--muted); white-space: nowrap; }
+.local-chip { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; border: 1px solid #dbe4f0; border-radius: 999px; background: #fff; box-shadow: 0 12px 24px -16px rgba(10, 18, 30, .35); font-size: 10px; font-weight: 550; color: var(--ink-soft); white-space: nowrap; z-index: 1; }
+.local-chip svg { width: 11px; height: 11px; color: var(--blue-deep); flex: none; }
+.local-chip--a { position: absolute; right: 0; top: 0; }
+.local-chip--b { position: absolute; right: 10px; bottom: 2px; }
+
+.bento-ai { display: grid; grid-template-columns: minmax(0, 1fr) 236px; gap: 20px; align-items: center; flex: 1; }
+.bento-ai__copy { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+.bento-ai__copy .btn-dark { margin-top: 20px; min-height: 40px; padding: 10px 19px; font-size: 12.5px; gap: 7px; }
+.bento-ai__copy .btn-dark svg { width: 13px; height: 13px; }
+.chat-demo { width: 100%; padding: 12px; border: 1px solid #dce4f1; border-radius: 18px; background: #fff; box-shadow: 0 24px 46px -30px rgba(8, 17, 30, .4); font-size: 10.5px; transform: rotate(1.4deg); transition: transform .5s var(--ease); }
+.bento__card--ai:hover .chat-demo { transform: rotate(0deg) translateY(-3px); }
+.chat-demo__head { display: flex; align-items: center; gap: 7px; padding-bottom: 8px; font-size: 10px; font-weight: 650; color: var(--ink-soft); }
+.chat-demo__mark { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 7px; background: var(--blue); color: #cfe3ff; flex: none; }
+.chat-demo__mark svg { width: 11px; height: 11px; }
+.chat-demo__head i { display: inline-flex; align-items: center; gap: 4px; margin-left: auto; font-style: normal; font-size: 8.5px; font-weight: 500; color: var(--muted); }
+.chat-demo__head i::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: #4093f0; }
+.chat-bubble { max-width: 88%; padding: 7px 9px; border-radius: 11px; line-height: 1.65; font-size: 10px; }
+.chat-bubble--user { margin-left: auto; border-bottom-right-radius: 4px; background: var(--blue); color: #fff; }
+.chat-bubble--ai { margin-top: 6px; border-bottom-left-radius: 4px; background: #eef2f8; color: var(--ink-soft); }
+.chat-bubble--ai b { font-weight: 650; color: var(--blue-deep); }
+.chat-typing { display: inline-flex; gap: 3px; margin-top: 7px; padding: 6px 9px; border-radius: 11px; border-bottom-left-radius: 4px; background: #eef2f8; }
+.chat-typing span { width: 4px; height: 4px; border-radius: 50%; background: #8a96a9; }
+
+.tool-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 6px; margin-top: auto; padding-top: 14px; }
+.tool-row { display: flex; align-items: center; gap: 7px; min-width: 0; padding: 8px; border-radius: 10px; text-decoration: none; color: var(--ink-soft); font-size: 12px; font-weight: 550; line-height: 1.4; transition: background-color .2s ease, color .2s ease; }
+.tool-row i { font-style: normal; font-family: var(--mono); font-size: 8.5px; font-weight: 500; color: var(--faint); flex: none; width: 16px; }
+.tool-row span { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tool-row svg { width: 11px; height: 11px; flex: none; color: var(--muted); opacity: 0; transform: translate(-2px, 2px); transition: opacity .2s ease, transform .2s ease; }
+.tool-row:hover { background: #fff; color: var(--blue-deep); }
+.tool-row:hover i { color: var(--blue); }
+.tool-row:hover svg { opacity: 1; transform: none; color: var(--blue-deep); }
+
+/* ============================================================
+   ECOSYSTEM · 连接现场数据、工具与成果
+   ============================================================ */
+.eco-section { position: relative; z-index: 1; padding: 108px 0 0; }
+
+.eco__map { display: grid; grid-template-columns: minmax(0, 1fr) 72px 184px 72px minmax(0, 1fr); align-items: center; max-width: 1120px; margin: 52px auto 0; }
+.eco__side { display: grid; grid-template-rows: 34px repeat(3, 104px); min-width: 0; }
+.eco__cap { padding-left: 2px; font-size: 12px; font-weight: 500; line-height: 1.4; letter-spacing: .02em; color: var(--faint); }
+.eco-node { padding: 10px 2px 6px; min-width: 0; }
+.eco-node h3 { font-size: 18px; font-weight: 650; line-height: 1.4; letter-spacing: -.02em; color: var(--ink); }
+.eco-node p { margin-top: 4px; font-size: 13.5px; line-height: 1.55; color: var(--ink-soft); }
+.eco-node small { display: block; margin-top: 1px; font-size: 12px; line-height: 1.55; color: var(--muted); }
+.eco__side--left .eco-node { padding-right: 28px; }
+.eco__side--right .eco-node { padding-left: 28px; }
+.eco__side--right .eco__cap { padding-left: 30px; }
+.eco__spine { display: flex; align-items: center; width: 100%; align-self: center; pointer-events: none; }
+.eco__spine svg { display: block; width: 100%; height: auto; overflow: visible; }
+.eco__spine path { fill: none; stroke: #ccd4df; stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+.eco__spine circle { fill: #fff; stroke: #a3afc0; stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+.eco__spine--right svg { transform: scaleX(-1); }
+.eco__hub { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 26px 12px 22px; border: 1px solid #cdd9eb; border-radius: 24px; background: linear-gradient(180deg, #fff 0%, #f3f7fd 100%); box-shadow: 0 26px 50px -26px rgba(16, 27, 44, .24), 0 2px 4px rgba(16, 27, 44, .04); text-align: center; }
+.eco__hub-icon { display: grid; grid-template-columns: repeat(2, 8px); gap: 4px; place-content: center; width: 38px; height: 38px; border-radius: 12px; background: var(--blue); box-shadow: 0 8px 16px -8px rgba(0, 0, 0, .5); }
+.eco__hub-icon i { width: 8px; height: 8px; border-radius: 2.5px; background: #fff; }
+.eco__hub-icon i:nth-child(2) { background: #8fc0ff; }
+.eco__hub-icon i:nth-child(3) { background: rgba(255, 255, 255, .55); }
+.eco__hub strong { margin-top: 14px; font-size: 22px; font-weight: 700; line-height: 1.3; letter-spacing: -.03em; color: var(--ink); }
+.eco__hub > span { margin-top: 4px; font-size: 13px; line-height: 1.5; color: var(--muted); }
+.eco__hub-pill { display: inline-flex; align-items: center; gap: 5px; height: 27px; margin-top: 13px; padding: 0 12px; border: 1px solid #d7e0ee; border-radius: 999px; background: #fff; font-size: 11px; font-weight: 600; color: var(--ink-soft); white-space: nowrap; }
+.eco__hub-pill i { width: 5px; height: 5px; border-radius: 50%; background: var(--blue); }
+
+.process { margin-top: 108px; text-align: center; }
+.process__title { font-size: 20px; font-weight: 700; line-height: 1.4; letter-spacing: -.02em; color: var(--ink); }
+.process__steps { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; max-width: 1060px; margin: 40px auto 0; padding: 0; list-style: none; }
+.process__steps::before { content: ''; position: absolute; top: 5px; left: 12.5%; right: 12.5%; height: 1px; background: linear-gradient(90deg, #e0e5ec 0%, #c5ceda 50%, #e0e5ec 100%); }
+.process__steps li { position: relative; padding-top: 34px; text-align: center; }
+.process__dot { position: absolute; top: 0; left: 50%; z-index: 1; width: 11px; height: 11px; margin-left: -5.5px; border: 1.5px solid var(--ink); border-radius: 50%; background: #fff; }
+.process__steps h4 { font-size: 17px; font-weight: 600; line-height: 1.4; letter-spacing: -.015em; color: var(--ink); }
+.process__steps p { max-width: 220px; margin: 7px auto 0; padding: 0 6px; font-size: 12.5px; line-height: 1.75; color: var(--muted); text-wrap: balance; }
+
+/* ============================================================
+   START · 三张倾斜的开始卡片
+   ============================================================ */
+.start-section { position: relative; z-index: 1; padding: 0 0 92px; }
+
+.start-cards { display: flex; align-items: stretch; justify-content: center; max-width: 1120px; margin: 44px auto 0; padding: 14px 12px 20px; }
+.start-card {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 342px;
+  min-height: 320px;
+  padding: 28px 26px 26px;
+  border: 1px solid #dfe5ee;
+  border-radius: 26px;
+  background: #fff;
+  box-shadow: 0 30px 60px -34px rgba(0, 0, 0, .22);
+  overflow: hidden;
+  transition: transform .45s var(--ease), box-shadow .45s var(--ease);
 }
-.cta-kicker { font-family: var(--mono); font-size: 10px; letter-spacing: .26em; color: var(--muted); text-transform: uppercase; }
-.cta h2 {
-  margin: 20px auto 16px;
-  max-width: 720px;
-  font-size: clamp(32px, 4.6vw, 58px);
-  font-weight: 800;
-  line-height: 1.1;
-  letter-spacing: -.045em;
-}
-.cta p { max-width: 480px; margin: 0 auto; font-size: 15px; line-height: 1.8; color: var(--muted); }
-.cta-actions { display: flex; align-items: center; justify-content: center; gap: 14px 24px; flex-wrap: wrap; margin-top: 34px; }
+.start-card:nth-child(1) { transform: rotate(-3.4deg) translateY(8px); }
+.start-card:nth-child(2) { z-index: 2; margin: 0 -14px; transform: rotate(.8deg) translateY(-6px); }
+.start-card:nth-child(3) { transform: rotate(3.2deg) translateY(8px); }
+.start-card:hover { z-index: 3; transform: rotate(0deg) translateY(-8px); box-shadow: 0 38px 72px -34px rgba(0, 0, 0, .3); }
+.start-card__tag { position: relative; z-index: 1; font-family: var(--mono); font-size: 10px; font-weight: 500; line-height: 1.5; letter-spacing: .04em; color: var(--muted); }
+.start-card h3 { position: relative; z-index: 1; margin-top: 14px; font-size: 21px; font-weight: 700; line-height: 1.35; letter-spacing: -.03em; color: var(--ink); }
+.start-card p { position: relative; z-index: 1; max-width: 266px; margin-top: 10px; font-size: 13px; line-height: 1.85; color: var(--muted); text-wrap: pretty; }
+.start-card .btn-dark { position: relative; z-index: 1; align-self: flex-start; margin-top: auto; min-height: 42px; padding: 10px 20px; font-size: 12.5px; gap: 7px; }
+.start-card .btn-dark svg { width: 13px; height: 13px; transition: transform .3s var(--ease); }
+.start-card .btn-dark:hover svg { transform: translate(2px, -2px); }
+.start-card__art { position: absolute; right: -10px; bottom: -12px; z-index: 0; width: 180px; height: auto; color: var(--ink); opacity: .055; pointer-events: none; transition: transform .6s var(--ease), opacity .4s ease; }
+.start-card:hover .start-card__art { transform: rotate(-4deg) scale(1.05); opacity: .075; }
 
 /* ============================================================
    FOOTER
@@ -2288,8 +2451,6 @@ img { max-width: 100%; }
   .nav-inner { padding: 0 28px; }
   .nav-links > a, .nav-trigger { padding: 8px 12px; }
   .tool-rail-grid { grid-template-columns: repeat(3, 1fr); }
-  .stats-inner { grid-template-columns: 1fr; }
-  .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 30px 24px; }
   .nav::before { height: 64px; }
   .story { grid-template-columns: 1fr; gap: 0; }
   .story-stage {
@@ -2352,12 +2513,6 @@ img { max-width: 100%; }
   .sec-head { margin-bottom: 44px; }
   .sec-head h2 { letter-spacing: -.035em; }
 
-  .stats-inner { padding: 64px 0; gap: 36px; }
-  .stats-grid { grid-template-columns: 1fr 1fr; gap: 26px 16px; }
-  .stat { padding-left: 14px; }
-  .stat .num { font-size: 44px; }
-  .stat .desc { font-size: 10.5px; }
-
   .tools-section { padding-top: 88px; }
   .product { padding: 52px 0; gap: 30px; }
   .product-meta { margin-bottom: 18px; }
@@ -2374,9 +2529,6 @@ img { max-width: 100%; }
   .about { padding: 88px 0 76px; }
   .about-photo img { aspect-ratio: 4 / 3; }
   .about-facts li { font-size: 12.5px; }
-
-  .cta-section { padding: 0 8px 64px; }
-  .cta { border-radius: 30px; padding: 64px 20px; }
 
   .footer { padding: 56px 0 24px; }
   .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px 20px; }
@@ -2398,12 +2550,93 @@ img { max-width: 100%; }
   .hero-note { font-size: 9px; letter-spacing: .12em; }
 }
 
+/* ============================================================
+   RESPONSIVE · 参考版新增板块
+   ============================================================ */
+@media (max-width: 1080px) {
+  .bento__card h3 { font-size: 21px; }
+  .bento-ai { grid-template-columns: minmax(0, 1fr) 210px; gap: 16px; }
+  .eco__map { grid-template-columns: minmax(0, 1fr) 48px 166px 48px minmax(0, 1fr); }
+  .start-card { padding: 24px 22px 22px; }
+  .start-card h3 { font-size: 20px; }
+}
+
+@media (max-width: 980px) {
+  .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bento__card--local { grid-column: span 2; grid-row: auto; min-height: 0; }
+  .bento__card--instant, .bento__card--devices { grid-column: span 1; min-height: 190px; }
+  .bento__card--ai, .bento__card--six { grid-column: span 2; min-height: 0; }
+  .bento-ai { grid-template-columns: minmax(0, 1fr) 230px; }
+
+  .eco__map { display: flex; flex-direction: column; max-width: 620px; margin-top: 40px; }
+  .eco__spine { display: none; }
+  .eco__side { display: flex; flex-direction: column; gap: 10px; width: 100%; }
+  .eco__cap { padding: 0 4px 2px; font-size: 12px; }
+  .eco-node { padding: 14px 16px; border: 1px solid #e3eaf4; border-radius: 16px; background: #f4f6fa; }
+  .eco-node h3 { font-size: 17px; }
+  .eco-node p { margin-top: 3px; font-size: 13px; }
+  .eco-node small { font-size: 12px; }
+  .eco__side--left { order: -1; margin-bottom: 12px; }
+  .eco__side--right { order: 1; margin-top: 12px; }
+  .eco__hub { order: 0; width: min(100%, 300px); margin: 0 auto; padding: 22px 16px 20px; }
+
+  .start-cards { flex-direction: column; align-items: stretch; gap: 16px; max-width: 560px; margin-top: 36px; padding: 0; }
+  .start-card { flex: none; max-width: none; min-height: 0; margin: 0 !important; transform: none !important; }
+  .start-card:hover { transform: translateY(-4px) !important; }
+  .start-card h3 { margin-top: 12px; }
+  .start-card p { max-width: 440px; }
+  .start-card .btn-dark { margin-top: 22px; }
+  .start-card__art { width: 160px; }
+}
+
+@media (max-width: 760px) {
+  .bento-section { padding-top: 84px; }
+  .eco-section { padding-top: 88px; }
+  .numbers-section { padding-top: 92px; }
+  .start-section { padding: 0 0 76px; }
+  .bento-section .sec-head, .eco-section .sec-head, .start-section .sec-head { margin-bottom: 36px; }
+  .sec-head--center h2 { font-size: 26px; }
+  .sec-head--center p { font-size: 13px; }
+
+  .bento { grid-template-columns: 1fr; gap: 12px; margin-top: 0; }
+  .bento__card--local, .bento__card--instant, .bento__card--devices, .bento__card--ai, .bento__card--six { grid-column: auto; grid-row: auto; min-height: 0; }
+  .bento__card { padding: 24px 20px; border-radius: 24px; }
+  .bento__card h3 { font-size: 21px; margin-top: 14px; }
+  .bento__card p { font-size: 13px; }
+  .bento-num strong { font-size: 50px; }
+  .local-art { min-height: 0; margin-top: 20px; }
+  .local-window { position: relative; width: 100%; top: 0; }
+  .local-window__body { grid-template-columns: minmax(0, 1fr) 100px; }
+  .local-chip { display: none; }
+  .bento-ai { grid-template-columns: 1fr; gap: 18px; }
+  .chat-demo { max-width: 300px; transform: none; margin: 0 auto; }
+  .tool-row { padding: 9px 8px; font-size: 12px; }
+
+  .process { margin-top: 72px; }
+  .process__title { font-size: 18px; }
+  .process__steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 10px; margin-top: 30px; }
+  .process__steps::before { display: none; }
+  .process__steps li { padding-top: 28px; }
+  .process__steps h4 { font-size: 15px; }
+  .process__steps p { font-size: 12px; line-height: 1.7; margin-top: 5px; }
+
+  .numbers-head h2 { font-size: 26px; }
+  .numbers-head p { font-size: 13px; margin-top: 12px; }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 12px; margin-top: 38px; }
+  .stat__value { font-size: 44px; }
+  .stat__label { font-size: 15px; margin-top: 7px; }
+  .stat__desc { font-size: 11.5px; margin-top: 5px; }
+
+  .start-card { padding: 24px 20px 22px; border-radius: 24px; }
+  .start-card__art { width: 140px; right: -8px; bottom: -10px; }
+  .br-desk { display: none; }
+  .br-mobile { display: inline; }
+}
+
 @media (max-width: 420px) {
-  .stats-grid { grid-template-columns: 1fr; }
-  .stat { display: grid; grid-template-columns: auto 1fr; align-items: baseline; column-gap: 14px; }
-  .stat .num { font-size: 40px; }
-  .stat .label { margin-top: 0; }
-  .stat .desc { grid-column: 2; margin-top: 2px; }
+  .stats { gap: 26px 8px; }
+  .stat__value { font-size: 40px; }
+  .bento-ai { gap: 14px; }
 }
 </style>
 <link rel="stylesheet" href="rag/assistant.css">
@@ -2570,38 +2803,6 @@ img { max-width: 100%; }
 </div>
 
 <!-- ===== 数字 ===== -->
-<section class="stats" id="numbers">
-  <div class="container stats-inner">
-    <div class="stats-copy fade-in">
-      <span class="kicker">IN DAILY USE</span>
-      <h2>不是演示，<br>是每天都在用的工具</h2>
-      <p>从实验室到电站现场，这些工具已经放进真实的工作流里：裁剪、核算、标注、出报告。</p>
-    </div>
-    <div class="stats-grid">
-      <div class="stat fade-in">
-        <div class="num"><span data-count="6">0</span></div>
-        <div class="label">在线工具</div>
-        <div class="desc">六个入口，一个工具盒</div>
-      </div>
-      <div class="stat fade-in">
-        <div class="num"><span data-count="5">0</span></div>
-        <div class="label">独立入口</div>
-        <div class="desc">各自部署，互不影响</div>
-      </div>
-      <div class="stat fade-in">
-        <div class="num"><span data-count="100">0</span><span class="suffix">%</span></div>
-        <div class="label">浏览器运行</div>
-        <div class="desc">文件不上传服务器</div>
-      </div>
-      <div class="stat fade-in">
-        <div class="num"><span data-count="0">0</span></div>
-        <div class="label">安装步骤</div>
-        <div class="desc">打开链接就能开始</div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- ===== 工具矩阵 ===== -->
 <section class="section tools-section" id="tools">
   <div class="container">
@@ -3022,6 +3223,191 @@ img { max-width: 100%; }
   </div>
 </section>
 
+<!-- ===== 安全与效率 ===== -->
+<section class="bento-section" id="bento" aria-labelledby="bentoTitle">
+  <div class="container">
+    <div class="sec-head sec-head--center fade-in">
+      <h2 id="bentoTitle">把安全和效率，一起装进工具盒</h2>
+      <p>从文件隐私到使用门槛，每一处都为检测现场的真实工作方式考虑。</p>
+    </div>
+    <div class="bento">
+      <article class="bento__card bento__card--local fade-in">
+        <span class="bento__tag"><i></i>本地处理</span>
+        <h3>文件留在本机，数据不上传</h3>
+        <p>EL 图像、发电数据与测试记录在浏览器内完成处理，原始文件无需上传服务器。</p>
+        <div class="local-art" aria-hidden="true">
+          <div class="local-window">
+            <div class="local-window__bar">
+              <span class="mini-dots"><i></i><i></i><i></i></span>
+              <span class="local-url"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>tool.acheng9616.com</span>
+              <span style="width:28px"></span>
+            </div>
+            <div class="local-window__body">
+              <div class="local-files">
+                <div class="local-file"><span class="local-file__ico local-file__ico--img">IMG</span><div><b>EL 组件图像</b><small>IMG_0042.png · 本机读取</small></div><span class="local-ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
+                <div class="local-file"><span class="local-file__ico local-file__ico--xls">XLS</span><div><b>发电量数据</b><small>发电量与辐照度 · 本机读取</small></div><span class="local-ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
+                <div class="local-file"><span class="local-file__ico local-file__ico--csv">CSV</span><div><b>谐波测试记录</b><small>电能质量测试 · 本机读取</small></div><span class="local-ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
+              </div>
+              <div class="local-shield">
+                <span class="local-shield__ring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.2-2.8 7.3-7 9-4.2-1.7-7-4.8-7-9V6l7-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span>
+                <b>浏览器本地处理</b>
+                <small>原始文件不出本机</small>
+              </div>
+            </div>
+          </div>
+          <span class="local-chip local-chip--a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>无需上传服务器</span>
+          <span class="local-chip local-chip--b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>结果直接导出到本机</span>
+        </div>
+      </article>
+
+      <article class="bento__card bento__card--instant fade-in">
+        <div class="bento__split">
+          <div>
+            <span class="bento__tag"><i></i>即开即用</span>
+            <h3>打开链接，就能开始</h3>
+            <p>无需下载安装，六个工具一个入口。</p>
+          </div>
+          <div class="bento-num" aria-hidden="true"><strong>0</strong><span>安装步骤</span></div>
+        </div>
+      </article>
+
+      <article class="bento__card bento__card--devices fade-in">
+        <div class="bento__split">
+          <div>
+            <span class="bento__tag"><i></i>多端适配</span>
+            <h3>电脑与手机，<br class="br-mobile">都能打开</h3>
+            <p>适配不同尺寸的屏幕，实验室与电站现场随时切换。</p>
+          </div>
+          <div class="device-art" aria-hidden="true">
+            <svg class="ico-monitor" viewBox="0 0 72 60" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="64" height="42" rx="7"/><path d="M25 55h22M36 47v8"/></svg>
+            <svg class="ico-phone" viewBox="0 0 32 56" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="24" height="48" rx="6"/><path d="M13 46h6"/></svg>
+          </div>
+        </div>
+      </article>
+
+      <article class="bento__card bento__card--ai fade-in">
+        <div class="bento-ai">
+          <div class="bento-ai__copy">
+            <span class="bento__tag"><i></i>AI 助手</span>
+            <h3>不知道用哪个？问它</h3>
+            <p>告诉它你的检测任务，AI 助手会推荐合适的工具，并解答使用中的问题。</p>
+            <button type="button" class="btn-dark ask-trigger" data-ask="帮我推荐一个适合当前检测任务的工具">问 AI 助手 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 16l.6 1.8 1.8.6-1.8.6L19 21l-.6-1.8-1.8-.6 1.8-.6L19 16z"/></svg></button>
+          </div>
+          <div class="chat-demo" aria-hidden="true">
+            <div class="chat-demo__head"><span class="chat-demo__mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 16l.6 1.8 1.8.6-1.8.6L19 21l-.6-1.8-1.8-.6 1.8-.6L19 16z"/></svg></span>项目工具盒助手<i>在线</i></div>
+            <div class="chat-bubble chat-bubble--user">我有一批组件 EL 图，想先裁切再标注。</div>
+            <div class="chat-bubble chat-bubble--ai">可以先用 <b>EL 裁剪</b> 批量裁切、统一尺寸，再用 <b>图片标记</b> 框选热斑与隐裂点位。</div>
+            <div class="chat-typing"><span></span><span></span><span></span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="bento__card bento__card--six fade-in">
+        <span class="bento__tag"><i></i>统一入口</span>
+        <h3>六个工具，一个入口</h3>
+        <p>报告、图像、数据，从同一个地方开始。</p>
+        <div class="tool-list">
+          <a class="tool-row" href="#tool-report"><i>01</i><span>报告查询</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+          <a class="tool-row" href="#tool-el"><i>02</i><span>EL 裁剪</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+          <a class="tool-row" href="#tool-pr"><i>03</i><span>PR 数据处理</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+          <a class="tool-row" href="#tool-pt"><i>04</i><span>图片标记</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+          <a class="tool-row" href="#tool-dat"><i>05</i><span>仿真偏差分析</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+          <a class="tool-row" href="#tool-pq"><i>06</i><span>电能质量报告</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 生态连接与流程 ===== -->
+<section class="eco-section" id="ecosystem" aria-labelledby="ecoTitle">
+  <div class="container">
+    <div class="sec-head sec-head--center fade-in">
+      <h2 id="ecoTitle">连接现场数据、工具与成果</h2>
+      <p>连接检测工程师的日常任务与交付结果。<br class="br-desk">项目工具盒把数据、处理与报告串成完整链路。</p>
+    </div>
+
+    <div class="eco__map fade-in">
+      <div class="eco__side eco__side--left">
+        <span class="eco__cap">现场与数据</span>
+        <div class="eco-node"><h3>检测工程师</h3><p>电站现场 · 实验室 · 办公室</p><small>从任务出发，选择工具</small></div>
+        <div class="eco-node"><h3>原始数据</h3><p>EL 图像 · 发电数据 · 谐波记录</p><small>多源数据，统一入口</small></div>
+        <div class="eco-node"><h3>日常任务</h3><p>核验报告 · 分析性能 · 标注点位</p><small>高频、重复的环节交给工具</small></div>
+      </div>
+      <div class="eco__spine eco__spine--left" aria-hidden="true">
+        <svg viewBox="0 0 72 372" fill="none">
+          <path d="M0 62 H26 C40 62 52 74 52 90 V186 H72"/>
+          <path d="M0 174 H28 C42 174 52 178 52 186"/>
+          <path d="M0 286 H26 C40 286 52 274 52 258 V186"/>
+          <circle cx="0" cy="62" r="3.2"/><circle cx="0" cy="174" r="3.2"/><circle cx="0" cy="286" r="3.2"/><circle cx="72" cy="186" r="3.2"/>
+        </svg>
+      </div>
+      <div class="eco__hub">
+        <span class="eco__hub-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <strong>项目工具盒</strong>
+        <span>检测工具箱</span>
+        <span class="eco__hub-pill"><i></i>6 个在线工具</span>
+      </div>
+      <div class="eco__spine eco__spine--right" aria-hidden="true">
+        <svg viewBox="0 0 72 372" fill="none">
+          <path d="M0 62 H26 C40 62 52 74 52 90 V186 H72"/>
+          <path d="M0 174 H28 C42 174 52 178 52 186"/>
+          <path d="M0 286 H26 C40 286 52 274 52 258 V186"/>
+          <circle cx="0" cy="62" r="3.2"/><circle cx="0" cy="174" r="3.2"/><circle cx="0" cy="286" r="3.2"/><circle cx="72" cy="186" r="3.2"/>
+        </svg>
+      </div>
+      <div class="eco__side eco__side--right">
+        <span class="eco__cap">成果与交付</span>
+        <div class="eco-node"><h3>核验结论</h3><p>报告真伪 · 签发状态 · 结论信息</p><small>在线可查，来源清晰</small></div>
+        <div class="eco-node"><h3>标准图像与数据集</h3><p>统一尺寸 PNG · 可训练点位标注</p><small>从原始图像到可用数据</small></div>
+        <div class="eco-node"><h3>分析结论与报告</h3><p>PR 指标 · 偏差曲线 · Word 报告</p><small>算得清，也说得明</small></div>
+      </div>
+    </div>
+
+    <div class="process fade-in">
+      <h3 class="process__title">从现场数据，到交付成果</h3>
+      <ol class="process__steps">
+        <li><span class="process__dot" aria-hidden="true"></span><h4>选择工具</h4><p>按检测任务，找到合适的工具</p></li>
+        <li><span class="process__dot" aria-hidden="true"></span><h4>导入数据</h4><p>载入图像、发电数据或测试记录</p></li>
+        <li><span class="process__dot" aria-hidden="true"></span><h4>浏览器处理</h4><p>本地完成裁剪、计算与排版</p></li>
+        <li><span class="process__dot" aria-hidden="true"></span><h4>导出成果</h4><p>导出 PNG、数据集或 Word 报告</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 数据指标 ===== -->
+<section class="numbers-section" id="numbers" aria-labelledby="numbersTitle">
+  <div class="container">
+    <div class="numbers-head fade-in">
+      <h2 id="numbersTitle">让每一个检测现场，<br class="br-desk">都有顺手的工具</h2>
+      <p>从 EL 图像到发电数据，从实验室到电站，<br class="br-desk">让工具、数据和报告在浏览器里自然连接。</p>
+    </div>
+    <div class="stats fade-in">
+      <div class="stat">
+        <span class="stat__value"><span data-count="6">6</span></span>
+        <span class="stat__label">在线工具</span>
+        <span class="stat__desc">六个入口，一个工具盒</span>
+      </div>
+      <div class="stat">
+        <span class="stat__value"><span data-count="5">5</span></span>
+        <span class="stat__label">独立入口</span>
+        <span class="stat__desc">各自部署，互不影响</span>
+      </div>
+      <div class="stat">
+        <span class="stat__value"><span data-count="100">100</span><span class="stat__suffix">%</span></span>
+        <span class="stat__label">浏览器运行</span>
+        <span class="stat__desc">文件不上传服务器</span>
+      </div>
+      <div class="stat">
+        <span class="stat__value"><span data-count="0">0</span></span>
+        <span class="stat__label">安装步骤</span>
+        <span class="stat__desc">打开链接就能开始</span>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ===== 关于 ===== -->
 <section class="about" id="about">
   <div class="container about-grid">
@@ -3051,20 +3437,35 @@ img { max-width: 100%; }
   </div>
 </section>
 
-<!-- ===== CTA ===== -->
-<section class="cta-section">
-  <div class="cta fade-in">
-    <p class="cta-kicker">TOOLBOX / 2026</p>
-    <h2>把检测现场的工具，<br>装进浏览器</h2>
-    <p>不用下载，不用配置。选择一个工具，从今天的工作开始。</p>
-    <div class="cta-actions">
-      <a class="btn-dark" href="#tools">
-        打开工具盒
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
-      </a>
-      <button class="hero-link ask-trigger" type="button" data-ask="帮我推荐一个适合当前检测任务的工具">
-        不知道怎么选？问 AI 助手
-      </button>
+<!-- ===== 开始 ===== -->
+<section class="start-section" id="start" aria-labelledby="startTitle">
+  <div class="container">
+    <div class="sec-head sec-head--center fade-in">
+      <h2 id="startTitle">选一个任务，现在就开始</h2>
+      <p>核验报告，处理图像，或者算清数据。<br class="br-desk">从最贴近当前任务的那一个工具开始。</p>
+    </div>
+    <div class="start-cards fade-in">
+      <article class="start-card">
+        <span class="start-card__tag">01 · 核验报告</span>
+        <h3>核验一份报告</h3>
+        <p>输入报告编号或委托单位，在线查看报告状态、结论与签发信息。</p>
+        <button type="button" class="btn-dark" onclick="showReportModal()">报告查询 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></button>
+        <svg class="start-card__art" viewBox="0 0 190 160" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M42 22h76l24 24v92H42z"/><path d="M118 22v24h24"/><path d="M62 72h60M62 90h48M62 108h34"/><circle cx="130" cy="118" r="22" fill="#fff"/><path d="M120 118l7 7 14-16"/></svg>
+      </article>
+      <article class="start-card">
+        <span class="start-card__tag">02 · 处理图像</span>
+        <h3>处理一批图像</h3>
+        <p>进入 EL 裁剪，自动定位组件边界，批量导出统一尺寸的 PNG 图像。</p>
+        <button type="button" class="btn-dark" onclick="showVersionModal()">打开 EL 裁剪 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></button>
+        <svg class="start-card__art" viewBox="0 0 190 160" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="30" y="32" width="120" height="94" rx="10"/><path d="M30 62h120"/><path d="M52 98l22-22 20 20 18-16 24 22"/><circle cx="66" cy="85" r="5" fill="#fff"/><path d="M58 26h84M58 26V16M58 26h-10"/></svg>
+      </article>
+      <article class="start-card">
+        <span class="start-card__tag">03 · 计算数据</span>
+        <h3>算清一组数据</h3>
+        <p>进入 PR 数据处理，清洗发电量、辐照度数据，计算性能比并输出统计结果。</p>
+        <a class="btn-dark" href="https://pr.acheng9616.com/" target="_blank" rel="noopener">进入 PR 数据处理 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+        <svg class="start-card__art" viewBox="0 0 190 160" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 28v108h132"/><rect x="52" y="92" width="18" height="30" rx="4"/><rect x="82" y="72" width="18" height="50" rx="4"/><rect x="112" y="52" width="18" height="70" rx="4"/><path d="M44 70c20-24 40-4 56-18s30-22 52-30"/><circle cx="152" cy="22" r="5" fill="#fff"/></svg>
+      </article>
     </div>
   </div>
 </section>
